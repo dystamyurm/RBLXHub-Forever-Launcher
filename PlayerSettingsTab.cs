@@ -699,7 +699,7 @@ public sealed partial class MainWindow
             return;
         }
 
-        string scriptPath = Path.Combine(_selectedRblxHubPath, "2026E", "proxy.py");
+        string scriptPath = Path.Combine(_selectedRblxHubPath, "750Player", "proxy.py");
         if (!File.Exists(scriptPath))
         {
             SetProxyStatus($"Proxy script not found: {scriptPath}", isError: true);

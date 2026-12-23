@@ -17,6 +17,9 @@ public sealed partial class MainWindow
         "RBLXHubLauncher",
         "launcher-preferences.json");
 
+    private static string GetDefaultDllPath(string rblxHubPath) =>
+        Path.Combine(rblxHubPath, "750Studio", "bytecode_signing", "750KanyeRCC.dll");
+
     private void LoadLauncherPreferences()
     {
         if (!File.Exists(LauncherPreferencesPath))
@@ -86,7 +89,7 @@ public sealed partial class MainWindow
         string launcherPath = _selectedRblxHubPath ?? "Not selected";
         string dllPath = _selectedRblxHubPath is null
             ? "Not selected"
-            : Path.Combine(_selectedRblxHubPath, "gubbyRCC2.0.dll");
+            : GetDefaultDllPath(_selectedRblxHubPath);
         string rccPath = LoadSavedRccPath() ?? "Not selected";
 
         var panel = new Panel
@@ -207,7 +210,7 @@ public sealed partial class MainWindow
         };
 
         var versionLabel = CreateSettingsLabel(
-            "Launcher Version 1.1.0",
+            "Launcher Version 1.1.1",
             new Point(ClientSize.Width - 168, ClientSize.Height - 24),
             new Size(160, 16),
             8);
@@ -290,21 +293,21 @@ public sealed partial class MainWindow
                 SetSelectedPath(pathLabel, dialog.SelectedPath);
                 if (_dllPathLabel is not null && !_dllPathIsCustom)
                 {
-                    string dllPath = Path.Combine(dialog.SelectedPath, "gubbyRCC2.0.dll");
+                    string dllPath = GetDefaultDllPath(dialog.SelectedPath);
                     SetSelectedPath(_dllPathLabel, dllPath);
                 }
 
                 RefreshPlayerSettingsForSelectedRoot();
 
                 var missingResources = new List<string>();
-                if (!Directory.Exists(Path.Combine(dialog.SelectedPath, "2026E")))
+                if (!Directory.Exists(Path.Combine(dialog.SelectedPath, "750Player")))
                 {
-                    missingResources.Add("2026E");
+                    missingResources.Add("750Player");
                 }
 
-                if (!Directory.Exists(Path.Combine(dialog.SelectedPath, "2026EStudio")))
+                if (!Directory.Exists(Path.Combine(dialog.SelectedPath, "750Studio")))
                 {
-                    missingResources.Add("2026EStudio");
+                    missingResources.Add("750Studio");
                 }
 
                 if (!Directory.Exists(Path.Combine(dialog.SelectedPath, "webserver")))
@@ -313,9 +316,9 @@ public sealed partial class MainWindow
                 }
 
                 if (!_dllPathIsCustom &&
-                    !File.Exists(Path.Combine(dialog.SelectedPath, "gubbyRCC2.0.dll")))
+                    !File.Exists(GetDefaultDllPath(dialog.SelectedPath)))
                 {
-                    missingResources.Add("gubbyRCC2.0.dll");
+                    missingResources.Add(@"750Studio\bytecode_signing\750KanyeRCC.dll");
                 }
 
                 if (missingResources.Count > 0)
@@ -476,7 +479,7 @@ public sealed partial class MainWindow
 
     /// <summary>
     /// Returns the DLL path currently configured in Launcher Settings: whatever the user
-    /// browsed to via "Change DLL", or the default "gubbyRCC2.0.dll" inside the selected
+    /// browsed to via "Change DLL", or the default 750KanyeRCC.dll inside the selected
     /// RBLXHUB Forever folder if they never overrode it. Returns null if neither is set.
     /// </summary>
     private string? GetConfiguredDllPath()
@@ -490,7 +493,7 @@ public sealed partial class MainWindow
 
         return string.IsNullOrWhiteSpace(_selectedRblxHubPath)
             ? null
-            : Path.Combine(_selectedRblxHubPath, "gubbyRCC2.0.dll");
+            : GetDefaultDllPath(_selectedRblxHubPath);
     }
 
     private string? GetConfiguredRccPath()

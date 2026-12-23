@@ -380,10 +380,10 @@ public sealed partial class MainWindow
             FindClientLauncher(_selectedRblxHubPath, AppContext.BaseDirectory);
         if (client is null)
         {
-            _hostingOutput.Text = "Could not find 2026E\\launcherthingyrelease.exe in the selected folder or its parent folders.";
+            _hostingOutput.Text = "Could not find 750Player\\RobloxPlayerBeta.exe in the selected folder or its parent folders.";
             MessageBox.Show(
                 this,
-                "Could not find 2026E\\launcherthingyrelease.exe in the selected RBLXHub folder, its parent folders, or the launcher's parent folders.",
+                "Could not find 750Player\\RobloxPlayerBeta.exe in the selected RBLXHub folder, its parent folders, or the launcher's parent folders.",
                 "Client launcher not found",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Warning);
@@ -401,7 +401,7 @@ public sealed partial class MainWindow
             Process clientProcess = Process.Start(startInfo)
                 ?? throw new InvalidOperationException("The client launcher could not be started.");
             CaptureProcessOutput(clientProcess, disposeOnExit: true);
-            _hostingOutput.Text = "Client launcher started from 2026E.";
+            _hostingOutput.Text = "Client launcher started from 750Player.";
         }
         catch (Exception exception) when (
             exception is InvalidOperationException or
@@ -445,10 +445,10 @@ public sealed partial class MainWindow
                 string parentPath = directory.FullName;
                 if (checkedDirectories.Add(parentPath))
                 {
-                    string clientDirectory = Path.Combine(parentPath, "2026E");
+                    string clientDirectory = Path.Combine(parentPath, "750Player");
                     string clientExecutable = Path.Combine(
                         clientDirectory,
-                        "launcherthingyrelease.exe");
+                        "RobloxPlayerBeta.exe");
                     if (File.Exists(clientExecutable))
                     {
                         return (clientDirectory, clientExecutable);
@@ -470,11 +470,11 @@ public sealed partial class MainWindow
             return;
         }
 
-        string studioDirectory = Path.Combine(_selectedRblxHubPath, "2026EStudio");
+        string studioDirectory = Path.Combine(_selectedRblxHubPath, "750Studio");
         string studioExecutable = Path.Combine(studioDirectory, "RobloxStudioBeta.exe");
         if (!File.Exists(studioExecutable))
         {
-            _hostingOutput.Text = "RobloxStudioBeta.exe not found in 2026EStudio.";
+            _hostingOutput.Text = "RobloxStudioBeta.exe not found in 750Studio.";
             MessageBox.Show(
                 this,
                 $"Could not find Roblox Studio at:\n{studioExecutable}",
@@ -497,7 +497,7 @@ public sealed partial class MainWindow
             };
             _ = Process.Start(startInfo)
                 ?? throw new InvalidOperationException("Roblox Studio could not be started.");
-            _hostingOutput.Text = "Roblox Studio started normally from 2026EStudio.";
+            _hostingOutput.Text = "Roblox Studio started normally from 750Studio.";
         }
         catch (Exception exception) when (
             exception is InvalidOperationException or
@@ -537,8 +537,8 @@ public sealed partial class MainWindow
             MessageBox.Show(
                 this,
                 $"Could not find the hook DLL at:\n{configuredDllPath}\n\n" +
-                "Set it under Launcher Settings \u2192 DLL, or place gubbyRCC2.0.dll " +
-                "in the RBLXHUB Forever folder.",
+                "Set it under Launcher Settings \u2192 DLL, or place " +
+                "750KanyeRCC.dll in 750Studio\\bytecode_signing.",
                 "Hook DLL not found",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Warning);
@@ -547,11 +547,11 @@ public sealed partial class MainWindow
 
         string dllPath = configuredDllPath;
 
-        string studioDirectory = Path.Combine(_selectedRblxHubPath, "2026EStudio");
+        string studioDirectory = Path.Combine(_selectedRblxHubPath, "750Studio");
         string studioExecutable = Path.Combine(studioDirectory, "RobloxStudioBeta.exe");
         if (!File.Exists(studioExecutable))
         {
-            _hostingOutput.Text = "RobloxStudioBeta.exe not found in 2026EStudio.";
+            _hostingOutput.Text = "RobloxStudioBeta.exe not found in 750Studio.";
             MessageBox.Show(
                 this,
                 $"Could not find Roblox Studio at:\n{studioExecutable}",
@@ -596,7 +596,7 @@ public sealed partial class MainWindow
                 ?? throw new InvalidOperationException("Roblox Studio could not be started.");
             TrackHostingProcess(
                 studioProcess,
-                "Roblox Studio server launched from 2026EStudio.");
+                "Roblox Studio server launched from 750Studio.");
         }
         catch (Exception exception) when (
             exception is InvalidOperationException or
